@@ -1,14 +1,14 @@
 {% extends "layout.html" %}
 
 {% block title %}
-    <title>Salles de Cours</title>
+    <title>Types de Salles</title>
 {% endblock %}
 
 {% block body %}
 
-    <h1>Page Salle de Cours</h1>
+    <h1>Page Types de Salles</h1>
     <div class="container">
-        <a href="/salle-cours/add" class="btn btn-success rounded-3 btn-anim">Ajouter une Salle</a>
+        <a href="/type-salle/add" class="btn btn-success rounded-3 btn-anim">Ajouter une Salle</a>
         <hr>
         <table class="table table-hover tableau2 table-striped table-bordered text-center">
             <thead>
@@ -30,11 +30,11 @@
                     <td>{{ type_salle.type_cours }}</td>
                     <td>{{ type_salle.nb_salles }}</td>
                     <td>
-                        <a href="/salle-cours/edit?id={{ type_salle.id_salle }}" class="btn btn-warning rounded-3 btn-anim p-4">
+                        <a href="/type-salle/edit?id={{ type_salle.id_salle }}" class="btn btn-warning rounded-3 btn-anim p-4">
                             <img src="/static/images/icones/edit_icon.svg" alt="Editer"></a>
-                        <a href="/salle-cours/delete?id={{ type_salle.id_salle }}" class="btn btn-danger rounded-3 btn-anim p-4">
+                        <a href="/type-salle/delete?id={{ type_salle.id_salle }}" class="btn btn-danger rounded-3 btn-anim p-4">
                             <img src="/static/images/icones/delete_icon.svg" alt="Supprimer"></a>
-                        <a href="/salle-cours/etat?id={{ type_salle.id_salle }}" class="btn btn-info btn-anim p-4 mx-2">
+                        <a href="/type-salle/etat?id={{ type_salle.id_salle }}" class="btn btn-info btn-anim p-4 mx-2">
                             <img src="/static/images/icones/information_icon.svg" alt="Voir Plus" style="width:100%"></a>
                     </td>
                 </tr>

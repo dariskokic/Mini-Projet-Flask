@@ -43,6 +43,7 @@ def show_index():
     nbSalles = mycursor.fetchone()['nbSalles']
     mycursor.execute(animations_sql)
     nbTypes = mycursor.fetchone()['nbTypes']
+
     return render_template('index.html', nbSalles=nbSalles, nbTypes=nbTypes)
 
 
@@ -63,6 +64,7 @@ def show_salle_cours():
     '''
     mycursor.execute(sql)
     salles_cours = mycursor.fetchall()
+
     return render_template('salle_cours/show_salle_cours.html', salles_cours=salles_cours)
 
 @app.route('/salle-cours/add', methods=['GET'])
@@ -94,6 +96,7 @@ def add_salle_cours():
     '''
     mycursor.execute(sql)
     liste_type = mycursor.fetchall()
+
     return render_template('salle_cours/add_salle_cours.html',
                            liste_batiment=liste_batiment, liste_photo=liste_photo, liste_type=liste_type)
 
@@ -122,6 +125,7 @@ def valid_add_salle_cours():
 
     mycursor.execute(sql, options)
     get_db().commit()
+
     return redirect('/salle-cours/show')
 
 @app.route('/salle-cours/edit', methods=['GET'])
@@ -194,6 +198,7 @@ def delete_salle_cours():
 def show_type_salle():
     print('''affichage du formulaire voir la page sur les participants''')
     mycursor = get_db().cursor()
+
     sql = ''' 
     SELECT type_salle.id_type_salle, type_salle.nom_type_salle, type_salle.type_cours,
            COUNT(salle_cours.id_salle) AS nb_salles
@@ -204,7 +209,35 @@ def show_type_salle():
     '''
     mycursor.execute(sql)
     types_salles = mycursor.fetchall()
+
     return render_template('type_salle/show_type_salle.html', types_salles=types_salles)
+
+@app.route('/type-salle/add', methods=['GET'])
+def add_type_salle():
+    print('''affichage du formulaire pour ajouter une salle de cours''')
+    return render_template('type_salle/add_type_salle.html')
+
+@app.route('/type-salle/add', methods=['POST'])
+def valid_add_type_salle():
+    print('''ajout d'une salle de cours''')
+    mycursor = get_db().cursor()
+
+    # Récupération de toutes les valeurs entrées dans le ADD
+    nom_type_salle = request.form.get('nom_salle')
+    type_cours = request.form.get('surface', 0)
+
+    options = (nom_type_salle, type_cours)
+    sql = '''
+    INSERT INTO type_salle
+    VALUES (NULL, %s, %s)
+    '''
+
+    mycursor.execute(sql, options)
+    get_db().commit()
+
+    return redirect('/type-salle/show')
+
+
 
 if __name__ == '__main__': # Permet de lancer l'application à travers l'instance de app que si celle-ci existe ('if' est nécessaire)
     app.run()
