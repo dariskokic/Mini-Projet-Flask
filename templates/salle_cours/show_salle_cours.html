@@ -21,6 +21,7 @@
                 <th scope="col">Surface</th>
                 <th scope="col">Nb Max Étudiants</th>
                 <th scope="col">Nb Machines</th>
+                <th scope="col">Batîment</th>
                 <th scope="col">Image</th>
                 <th scope="col">Opérations</th>
             </tr>
@@ -38,6 +39,7 @@
                     <td>{{ salle.surface }}</td>
                     <td>{{ salle.nb_max_etudiants }}</td>
                     <td>{{ salle.nb_machines }}</td>
+                    <td>{{ salle.batiment }}</td>
                     <td><img src="/static/images/{{ salle.photo }}" alt="Image Manquante!" width="150" class="btn-anim rounded"></td>
                     <td>
                         <a href="/salle-cours/edit?id={{ salle.id_salle }}" class="btn btn-warning rounded-3 btn-anim p-3">

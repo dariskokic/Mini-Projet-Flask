@@ -1,72 +1,94 @@
-{% extends "layout.html" %}
+{% extends 'layout.html' %}
 
 {% block title %}
-    <title>Modification d'une salle de cours</title>
+    <title>Modification Participant</title>
 {% endblock %}
 
 {% block body %}
-    <h1>Modification d'une salle de cours</h1>
+<div class="container-fluid">
+    <h1>Modification de {{ salle_cours.nom_salle }}</h1>
+    <h2>Veuillez rentrer les données de la Salle de Cours</h2>
 
-    <div class="container-fluid">
-        <h2>Vous avez sélectionné la salle dont l'identifiant est : {{ salleCours.id }}</h2>
-    </div>
 
-    <form action="/salle-cours/edit" method="post">
+    <form action="/salle-cours/add" method="post">
         <fieldset>
-            <input type="hidden" name="id" value="{{ salleCours.id }}">
+            <div class="card">
+                <div class="row card-body">
+                    <div class="col">
+                        <div class="mb-3">
+                            <label for="nom_salle" class="form-label">Nom de la Salle</label>
+                            <input type="text" class="form-control" id="nom_salle" name="nom_salle"
+                                   placeholder="Ex: Salle 104..." value="{{ salle_cours.nom_salle }}" required>
+                        </div>
 
-            <div class="mb-3">
-                <label for="nomSalle" class="form-label">Nom de la salle de cours<b>*</b></label>
-                <input type="text" class="form-control" id="nomSalle" name="nomSalle" value="{{ salleCours.nomSalle }}" placeholder="Entrez un nom de salle de cours..." required>
+                        <div class="mb-3">
+                            <label for="surface" class="form-label">Surface de la salle en cm²</label>
+                            <input type="number" class="form-control" id="surface" name="surface"
+                                   placeholder="Ex: 100..." min="0" value="{{ salle_cours.surface }}">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="nb_max_etudiants" class="form-label">Nombre Maximum d'Étudiants</label>
+                            <input type="number" class="form-control" id="nb_max_etudiants" name="nb_max_etudiants"
+                                   placeholder="Ex: 30" min="0" value="{{ salle_cours.nb_max_etudiants }}">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="nb_machines" class="form-label">Nombre de Machines</label>
+                            <input type="number" class="form-control" id="nb_machines" name="nb_machines"
+                                   placeholder="Ex: 25" min="0" value="{{ salle_cours.nb_machines }}">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="nb_prises_courant" class="form-label">Nombre de Prises</label>
+                            <input type="number" class="form-control" id="nb_prises_courant" name="nb_prises_courant"
+                                   placeholder="Ex: 50" min="0" value="{{ salle_cours.nb_prises_courant }}">
+                        </div>
+                    </div>
+
+                    <div class="col">
+
+                        <div class="mb-3">
+                            <label for="etage" class="form-label">Étage</label>
+                            <input type="number" class="form-control" id="etage" name="etage"
+                                   placeholder="Ex: 2" min="0" value="{{ salle_cours.etage }}">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="type_salle_id" class="form-label">Nom du Type de Salle <b>*</b></label>
+                            <select class="form-select" name="type_salle_id" id="type_salle_id" required>
+                                <option value="0">Aucun</option>
+                                {% for lt in liste_type %}
+                                    <option value="{{ lt.id_type_salle }}" {% if lt.id_type_salle == salle_cours.type_salle_id %} selected {% endif %}>{{ lt.nom_type_salle }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="batiment" class="form-label">Batîment</label>
+                            <select class="form-select" name="batiment" id="batiment">
+                                <option value="" selected>Aucun</option>
+                                {% for lb in liste_batiment %}
+                                    <option value="{{ lb.batiment }}" {% if lb.batiment == salle_cours.batiment %} selected {% endif %}>{{ lb.batiment }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="photo" class="form-label">Photo</label>
+                            <select class="form-select" name="photo" id="photo">
+                                <option value="" selected>Aucun</option>
+                                {% for lp in liste_photo %}
+                                    <option value="{{ lp.photo }}" {% if lp.photo == salle_cours.photo %} selected {% endif %}>{{ lp.photo }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
             </div>
-
-            <div class="mb-3">
-                <label for="typeSalle_id" class="form-label">Type de salle<b>*</b></label>
-                <select class="form-select" name="typeSalle_id" id="typeSalle_id" required>
-                    <option value="">Sélectionner un type de salle</option>
-                    {% for unType in typeSalle %}
-                        <option value="{{ unType.id }}" {% if unType.id == salleCours.typeSalle_id %}selected{% endif %}>{{ unType.nomTypeSalle }}</option>
-                    {% endfor %}
-                </select>
-            </div>
-
-            <div class="mb-3">
-                <label for="etage" class="form-label">Étage</label>
-                <input type="number" class="form-control" id="etage" name="etage" value="{{ salleCours.etage }}">
-            </div>
-
-            <div class="mb-3">
-                <label for="batiment" class="form-label">Bâtiment</label>
-                <input type="text" class="form-control" id="batiment" name="batiment" value="{{ salleCours.batiment }}">
-            </div>
-
-            <div class="mb-3">
-                <label for="nbMaxEtudiants" class="form-label">Nombre d'étudiants maximum</label>
-                <input type="number" class="form-control" id="nbMaxEtudiants" name="nbMaxEtudiants" value="{{ salleCours.nbMaxEtudiants }}">
-            </div>
-
-            <div class="mb-3">
-                <label for="surface" class="form-label">Surface de la salle en m²</label>
-                <input type="number" class="form-control" id="surface" name="surface" value="{{ salleCours.surface }}">
-            </div>
-
-            <div class="mb-3">
-                <label for="nbPrisesCourant" class="form-label">Nombre de prises de courant</label>
-                <input type="number" class="form-control" id="nbPrisesCourant" name="nbPrisesCourant" value="{{ salleCours.nbPrisesCourant }}">
-            </div>
-
-            <div class="mb-3">
-                <label for="nbMachines" class="form-label">Nombre de machines</label>
-                <input type="number" class="form-control" id="nbMachines" name="nbMachines" value="{{ salleCours.nbMachines }}">
-            </div>
-
-            <div class="mb-3">
-                <label for="photo" class="form-label">Nom du fichier photo</label>
-                <input type="text" class="form-control" id="photo" name="photo" value="{{ salleCours.photo }}">
-            </div>
-
-            <button class="btn btn-outline-success" type="submit">Enregistrer</button>
+            <button class="btn btn-outline-success m-3" type="submit">Enregistrer</button>
         </fieldset>
     </form>
-
+</div>
 {% endblock %}

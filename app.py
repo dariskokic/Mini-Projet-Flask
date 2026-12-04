@@ -124,6 +124,59 @@ def valid_add_salle_cours():
     get_db().commit()
     return redirect('/salle-cours/show')
 
+@app.route('/salle-cours/edit', methods=['GET'])
+def edit_salle_cours():
+    print('''affichage du formulaire pour modifier une salle de cours''')
+    mycursor = get_db().cursor()
+    id = request.args.get('id')
+
+    sql = '''
+    SELECT *
+    FROM salle_cours
+    WHERE id_salle=%s;
+    '''
+    mycursor.execute(sql, (id,))
+    salle_cours = mycursor.fetchone()
+
+    sql = '''
+    SELECT *
+    FROM type_salle
+    JOIN salle_cours ON type_salle.id_type_salle = salle_cours.type_salle_id
+    WHERE salle_cours.id_salle = %s;
+    '''
+    mycursor.execute(sql, (id,))
+    type_salle = mycursor.fetchone()
+
+    # ===== Le SQL nécessaire seulement pour les listes déroulantes ===== #
+    sql = '''
+    SELECT DISTINCT batiment
+    FROM salle_cours
+    ORDER BY batiment;
+    '''
+    mycursor.execute(sql)
+
+    liste_batiment = mycursor.fetchall()
+
+    sql = '''
+    SELECT DISTINCT photo
+    FROM salle_cours
+    ORDER BY photo;
+    '''
+    mycursor.execute(sql)
+    liste_photo = mycursor.fetchall()
+
+    sql = '''
+    SELECT id_type_salle, nom_type_salle
+    FROM type_salle
+    ORDER BY id_type_salle;
+    '''
+    mycursor.execute(sql)
+    liste_type = mycursor.fetchall()
+
+    return render_template('salle_cours/edit_salle_cours.html',salle_cours=salle_cours,
+                           type_salle=type_salle, liste_batiment=liste_batiment, liste_photo=liste_photo,
+                           liste_type=liste_type)
+
 @app.route('/salle-cours/delete')
 def delete_salle_cours():
     print('''suppression d'une salle de cours''')
