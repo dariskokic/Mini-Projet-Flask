@@ -1,37 +1,35 @@
-{% extends "layout.html" %}
+{% extends 'layout.html' %}
 
 {% block title %}
-    <title>Modification d'un type de salle</title>
+    <title>Modification Participant</title>
 {% endblock %}
 
 {% block body %}
-    <h1>Modification d'un type de salle</h1>
-
     <div class="container-fluid">
-        <h2>Vous avez sélectionné le type dont l'identifiant est : {{ typeSalle.id }}</h2>
+        <h1>Modification de {{ type_salle.nom_type_salle }}</h1>
+        <h2>Veuillez rentrer les données de la Salle de Cours</h2>
+
+
+        <form action="/type-salle/edit" method="post">
+            <fieldset>
+                <input type="hidden" value="{{ type_salle.id_type_salle }}" name="id">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label for="nom_type_salle" class="form-label">Nom du type de salle</label>
+                            <input type="text" class="form-control" id="nom_type_salle" name="nom_type_salle"
+                                   placeholder="Ex: Amphi, TP_machine..." value="{{ type_salle.nom_type_salle }}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="type_cours" class="form-label">Type de Cours</label>
+                            <input type="text" class="form-control" id="type_cours" name="type_cours"
+                                   placeholder="Ex: CM, TP..." value="{{ type_salle.type_cours }}" min="0">
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-outline-success m-3" type="submit">Enregistrer</button>
+            </fieldset>
+        </form>
     </div>
-
-    <form action="/type-salle/edit" method="post">
-        <fieldset>
-            <input type="hidden" name="id" value="{{ typeSalle.id }}">
-
-            <div class="mb-3">
-                <label for="nomTypeSalle" class="form-label">Nom du type de salle<b>*</b></label>
-                <input type="text" class="form-control" id="nomTypeSalle" name="nomTypeSalle" placeholder="Entrez le nom du type de salle..." value="{{ typeSalle.nomTypeSalle }}" required>
-            </div>
-
-            <div class="mb-3">
-                <label for="typeCours" class="form-label">Type de cours</label>
-                <select class="form-select" name="typeCours" id="typeCours">
-                    <option value="TD" {% if typeSalle.typeCours == 'TD' %}selected{% endif %}>Travaux Dirigés</option>
-                    <option value="TP" {% if typeSalle.typeCours == 'TP' %}selected{% endif %}>Travaux Pratiques</option>
-                    <option value="CM" {% if typeSalle.typeCours == 'CM' %}selected{% endif %}>Cours Magistraux</option>
-                    <option value="None" {% if typeSalle.typeCours is none %}selected{% endif %}>Aucun</option>
-                </select>
-            </div>
-
-            <button class="btn btn-outline-success" type="submit">Enregistrer</button>
-        </fieldset>
-    </form>
-
 {% endblock %}

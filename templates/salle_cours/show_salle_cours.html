@@ -40,13 +40,14 @@
                     <td>{{ salle.nb_max_etudiants }}</td>
                     <td>{{ salle.nb_machines }}</td>
                     <td>{{ salle.batiment }}</td>
-                    <td><img src="/static/images/{{ salle.photo }}" alt="Image Manquante!" width="150" class="btn-anim rounded"></td>
+                    <td><img src="/static/images/{{ salle.photo }}" alt="Image Manquante!" width="175" class="btn-anim rounded"></td>
                     <td>
                         <a href="/salle-cours/edit?id={{ salle.id_salle }}" class="btn btn-warning rounded-3 btn-anim p-3">
                             <img src="/static/images/icones/edit_icon.svg" alt="Editer"></a>
                         <a href="/salle-cours/delete?id={{ salle.id_salle }}" class="btn btn-danger rounded-3 btn-anim p-3">
                             <img src="/static/images/icones/delete_icon.svg" alt="Supprimer"></a>
-                        <a href="/salle-cours/etat?id={{ salle.id_salle }}" class="btn btn-info btn-anim p-3 mx-2">
+                        <br>
+                        <a href="/salle-cours/etat?id={{ salle.id_salle }}" class="btn btn-info btn-anim p-3 px-5 mt-2">
                             <img src="/static/images/icones/information_icon.svg" alt="Voir Plus" style="width:100%"></a>
                     </td>
                 </tr>

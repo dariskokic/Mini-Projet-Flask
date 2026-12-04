@@ -24,25 +24,25 @@
                         <div class="mb-3">
                             <label for="surface" class="form-label">Surface de la salle en cm²</label>
                             <input type="number" class="form-control" id="surface" name="surface"
-                                   placeholder="Ex: 100..." min="0">
+                                   placeholder="Ex: 100..." value="0" min="0">
                         </div>
 
                         <div class="mb-3">
                             <label for="nb_max_etudiants" class="form-label">Nombre Maximum d'Étudiants</label>
                             <input type="number" class="form-control" id="nb_max_etudiants" name="nb_max_etudiants"
-                                   placeholder="Ex: 30" min="0">
+                                   placeholder="Ex: 30" value="0" min="0">
                         </div>
 
                         <div class="mb-3">
                             <label for="nb_machines" class="form-label">Nombre de Machines</label>
                             <input type="number" class="form-control" id="nb_machines" name="nb_machines"
-                                   placeholder="Ex: 25" min="0">
+                                   placeholder="Ex: 25" value="0" min="0">
                         </div>
 
                         <div class="mb-3">
                             <label for="nb_prises_courant" class="form-label">Nombre de Prises</label>
                             <input type="number" class="form-control" id="nb_prises_courant" name="nb_prises_courant"
-                                   placeholder="Ex: 50" min="0">
+                                   placeholder="Ex: 50" value="0" min="0">
                         </div>
                     </div>
 
@@ -51,7 +51,13 @@
                         <div class="mb-3">
                             <label for="etage" class="form-label">Étage</label>
                             <input type="number" class="form-control" id="etage" name="etage"
-                                   placeholder="Ex: 2" min="0">
+                                   placeholder="Ex: 2" value="0" min="0">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="batiment" class="form-label">Batiment</label>
+                            <input type="text" class="form-control" id="batiment" name="batiment"
+                                   placeholder="Ex: E, D...">
                         </div>
 
                         <div class="mb-3">
@@ -60,16 +66,6 @@
                                 <option value="0" selected>Aucun</option>
                                 {% for lt in liste_type %}
                                     <option value="{{ lt.id_type_salle }}">{{ lt.nom_type_salle }}</option>
-                                {% endfor %}
-                            </select>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="batiment" class="form-label">Batîment</label>
-                            <select class="form-select" name="batiment" id="batiment">
-                                <option value="" selected>Aucun</option>
-                                {% for lb in liste_batiment %}
-                                    <option value="{{ lb.batiment }}">{{ lb.batiment }}</option>
                                 {% endfor %}
                             </select>
                         </div>

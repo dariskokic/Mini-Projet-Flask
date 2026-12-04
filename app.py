@@ -111,7 +111,7 @@ def valid_add_salle_cours():
     nb_max_etudiants = request.form.get('nb_max_etudiants', 0)
     nb_machines = request.form.get('nb_machines', 0)
     nb_prises_courant = request.form.get('nb_prises_courant', 0)
-    etage = request.form.get("etage", 0)
+    etage = request.form.get("etage", 'NULL')
     batiment = request.form.get('batiment', 0)
     type_salle_id = request.form.get('type_salle_id', 0)
     photo = request.form.get('photo')
@@ -119,7 +119,7 @@ def valid_add_salle_cours():
     options = (nom_salle, etage, nb_max_etudiants, surface,nb_prises_courant,
                nb_machines, batiment, type_salle_id, photo)
     sql = '''
-    INSERT INTO salle_cours
+    INSERT INTO salle_cours (id_salle, nom_salle, etage, nb_max_etudiants, surface, nb_prises_courant, nb_machines, batiment, type_salle_id, photo)
     VALUES (NULL, %s, %s, %s, %s, %s, %s, %s, %s, %s)
     '''
 
@@ -181,6 +181,36 @@ def edit_salle_cours():
                            type_salle=type_salle, liste_batiment=liste_batiment, liste_photo=liste_photo,
                            liste_type=liste_type)
 
+@app.route('/salle-cours/edit', methods=['POST'])
+def valid_edit_salle_cours():
+    print('''modification du participant''')
+    mycursor = get_db().cursor()
+    id = request.form.get('id')
+
+    # Récupération de toutes les valeurs entrées dans le EDIT
+    nom_salle = request.form.get('nom_salle')
+    surface = request.form.get('surface')
+    nb_max_etudiants = request.form.get('nb_max_etudiants')
+    nb_machines = request.form.get('nb_machines')
+    nb_prises_courant = request.form.get('nb_prises_courant')
+    etage = request.form.get("etage")
+    batiment = request.form.get('batiment', 'NULL')
+    type_salle_id = request.form.get('type_salle_id')
+    photo = request.form.get('photo')
+
+    options = (nom_salle, surface, nb_max_etudiants, nb_machines, nb_prises_courant,
+               etage, batiment, type_salle_id, photo, id)
+    sql = '''
+    UPDATE salle_cours
+    SET nom_salle = %s, surface = %s, nb_max_etudiants = %s, nb_machines = %s, nb_prises_courant = %s,
+        etage = %s, batiment = %s, type_salle_id = %s, photo = %s
+    WHERE id_salle=%s;
+    '''
+    mycursor.execute(sql, options)
+    get_db().commit()
+
+    return redirect('/salle-cours/show')
+
 @app.route('/salle-cours/delete')
 def delete_salle_cours():
     print('''suppression d'une salle de cours''')
@@ -223,12 +253,12 @@ def valid_add_type_salle():
     mycursor = get_db().cursor()
 
     # Récupération de toutes les valeurs entrées dans le ADD
-    nom_type_salle = request.form.get('nom_salle')
-    type_cours = request.form.get('surface', 0)
+    nom_type_salle = request.form.get('nom_type_salle')
+    type_cours = request.form.get('type_cours')
 
     options = (nom_type_salle, type_cours)
     sql = '''
-    INSERT INTO type_salle
+    INSERT INTO type_salle (id_type_salle, nom_type_salle, type_cours)
     VALUES (NULL, %s, %s)
     '''
 
@@ -237,6 +267,59 @@ def valid_add_type_salle():
 
     return redirect('/type-salle/show')
 
+@app.route('/type-salle/edit', methods=['GET'])
+def edit_type_salle():
+    print('''affichage du formulaire pour modifier un type de salle''')
+    mycursor = get_db().cursor()
+    id = request.args.get('id')
+
+    sql = '''
+    SELECT *
+    FROM type_salle
+    WHERE id_type_salle=%s;
+    '''
+    mycursor.execute(sql, (id,))
+    type_salle = mycursor.fetchone()
+
+    return render_template('type_salle/edit_type_salle.html', type_salle=type_salle)
+
+@app.route('/type-salle/edit', methods=['POST'])
+def valid_edit_type_salle():
+    print('''modification du participant''')
+    mycursor = get_db().cursor()
+    id = request.form.get('id')
+
+    # Récupération de toutes les valeurs entrées dans le EDIT
+    nom_type_salle = request.form.get('nom_type_salle')
+    type_cours = request.form.get('type_cours')
+
+    options = (nom_type_salle, type_cours, id)
+    sql = '''
+    UPDATE type_salle
+    SET nom_type_salle = %s, type_cours = %s
+    WHERE id_type_salle=%s;
+    '''
+    mycursor.execute(sql, options)
+    get_db().commit()
+
+    return redirect('/type-salle/show')
+
+@app.route('/type-salle/delete')
+def delete_type_salle():
+    print('''suppression d'une salle de cours''')
+    id = request.args.get('id', 0)
+    mycursor = get_db().cursor()
+
+    sql = '''
+    DELETE FROM salle_cours WHERE type_salle_id=%s;
+    '''
+    mycursor.execute(sql, (id,))
+
+    sql = ''' DELETE FROM type_salle WHERE id_type_salle=%s; '''
+    mycursor.execute(sql, (id,))
+
+    get_db().commit()
+    return redirect('/type-salle/show')
 
 
 if __name__ == '__main__': # Permet de lancer l'application à travers l'instance de app que si celle-ci existe ('if' est nécessaire)

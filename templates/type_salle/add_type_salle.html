@@ -6,24 +6,24 @@
 
 {% block body %}
 <div class="container-fluid">
-    <h1>Ajout d'une Nouvelle Salle de Cours</h1>
-    <h2>Veuillez rentrer les données de la Salle de Cours</h2>
+    <h1>Ajout d'un nouveau Type de Salle</h1>
+    <h2>Veuillez rentrer les données du Type de Salle</h2>
 
 
-    <form action="/salle-cours/add" method="post">
+    <form action="/type-salle/add" method="post">
         <fieldset>
             <div class="card">
                 <div class="row card-body">
                     <div class="mb-3">
-                        <label for="nom_type_salle" class="form-label">Nom de la Salle</label>
+                        <label for="nom_type_salle" class="form-label">Nom du type de salle</label>
                         <input type="text" class="form-control" id="nom_type_salle" name="nom_type_salle"
-                               placeholder="Ex: Salle 104..." required>
+                               placeholder="Ex: Amphi, TP_machine..." required>
                     </div>
 
                     <div class="mb-3">
-                        <label for="type_cours" class="form-label">Surface de la salle en cm²</label>
+                        <label for="type_cours" class="form-label">Type de Cours</label>
                         <input type="text" class="form-control" id="type_cours" name="type_cours"
-                               placeholder="Ex: 100..." min="0">
+                               placeholder="Ex: CM, TP..." min="0">
                     </div>
                 </div>
             </div>

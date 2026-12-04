@@ -14,9 +14,9 @@
             <thead>
             <tr>
                 <th scope="col">ID</th>
-                <th scope="col">Nom Salle</th>
+                <th scope="col">Nom du Type de Salle</th>
                 <th scope="col">ID Type</th>
-                <th scope="col">Nom Type Salle</th>
+                <th scope="col">Nombre de Salles associées</th>
                 <th scope="col">Opérations</th>
             </tr>
             </thead>
@@ -28,13 +28,14 @@
                     <th>{{ type_salle.id_type_salle }}</th>
                     <td>{{ type_salle.nom_type_salle }}</td>
                     <td>{{ type_salle.type_cours }}</td>
-                    <td>{{ type_salle.nb_salles }}</td>
+                    <td class="cle-etrangere">{{ type_salle.nb_salles }}</td>
                     <td>
-                        <a href="/type-salle/edit?id={{ type_salle.id_salle }}" class="btn btn-warning rounded-3 btn-anim p-4">
+                        <a href="/type-salle/edit?id={{ type_salle.id_type_salle }}" class="btn btn-warning rounded-3 btn-anim p-3">
                             <img src="/static/images/icones/edit_icon.svg" alt="Editer"></a>
-                        <a href="/type-salle/delete?id={{ type_salle.id_salle }}" class="btn btn-danger rounded-3 btn-anim p-4">
+                        <a href="/type-salle/delete?id={{ type_salle.id_type_salle }}" class="btn btn-danger rounded-3 btn-anim p-3">
                             <img src="/static/images/icones/delete_icon.svg" alt="Supprimer"></a>
-                        <a href="/type-salle/etat?id={{ type_salle.id_salle }}" class="btn btn-info btn-anim p-4 mx-2">
+                        <br>
+                        <a href="/salle-cours/etat?id={{ type_salle.id_type_salle }}" class="btn btn-info btn-anim p-3 px-5 mt-2">
                             <img src="/static/images/icones/information_icon.svg" alt="Voir Plus" style="width:100%"></a>
                     </td>
                 </tr>
