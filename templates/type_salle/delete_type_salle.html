@@ -1,0 +1,26 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+    <title>Page Suppression</title>
+{% endblock %}
+
+{% block body %}
+    <h1>Page de Suppression des Salles liées au Type</h1>
+    <h2>Il y a <b style="color: red">{{ nbSalle }}</b> Salle(s) à supprimer</h2>
+    <div class="container">
+    <h3>Salles à supprimer :</h3>
+    <ul>
+        {% for salle in liste_salles %}
+            <li>
+                <p>
+                    {{ salle.nom_salle }}
+                    -
+                    <a href="/type-salle/delete-salle?id_salle={{ salle.id_salle }}&id_type={{ salle.type_salle_id }}" class="btn btn-outline-danger btn-anim">Supprimer</a>
+                    <!-- ^ Utilise deux clés ^ -->
+                </p>
+            </li>
+        {% endfor %}
+    </ul>
+        <a href="/type-salle/show" class="btn btn-anim btn-warning">Annuler</a>
+    </div>
+{% endblock %}

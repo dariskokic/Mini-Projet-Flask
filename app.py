@@ -311,16 +311,42 @@ def delete_type_salle():
     mycursor = get_db().cursor()
 
     sql = '''
-    DELETE FROM salle_cours WHERE type_salle_id=%s;
+    SELECT COUNT(id_salle) as nbSalle
+    FROM salle_cours
+    WHERE type_salle_id = %s;
     '''
     mycursor.execute(sql, (id,))
+    nbSalle = mycursor.fetchone()['nbSalle']
 
-    sql = ''' DELETE FROM type_salle WHERE id_type_salle=%s; '''
-    mycursor.execute(sql, (id,))
+    if nbSalle > 0: # Vérifie si le nombre de salle associée au type est plus grand que 0
+        sql = '''
+        SELECT *
+        FROM salle_cours
+        WHERE type_salle_id = %s;
+        '''
+        mycursor.execute(sql, (id,))
+        liste_salles = mycursor.fetchall()
+        return render_template('type_salle/delete_type_salle.html',
+                               liste_salles=liste_salles, nbSalle=nbSalle)
 
+    else:
+        sql = ''' DELETE FROM type_salle WHERE id_type_salle = %s '''
+        mycursor.execute(sql, (id,))
+        get_db().commit()
+        return redirect('/type-salle/show')
+
+@app.route('/type-salle/delete-salle')
+def delete_more_type_salle():
+    print('''suppression de clées étrangères''')
+    mycursor = get_db().cursor()
+    id_salle = request.args.get('id_salle', 0)
+    id_type = request.args.get('id_type', 0)
+
+    sql = ''' DELETE FROM salle_cours WHERE id_salle = %s; '''
+    mycursor.execute(sql, (id_salle,))
     get_db().commit()
-    return redirect('/type-salle/show')
 
+    return redirect('/type-salle/delete?id=' + id_type) # Utilise la seconde clé pour rafraichir la page
 
 if __name__ == '__main__': # Permet de lancer l'application à travers l'instance de app que si celle-ci existe ('if' est nécessaire)
     app.run()
