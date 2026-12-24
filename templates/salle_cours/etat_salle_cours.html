@@ -1,1 +1,105 @@
 {% extends 'layout.html' %}
+
+{% block title %}
+    <title>Etat participant</title>
+{% endblock %}
+
+{% block body %}
+    <section class="container-fluid hero">
+        <div class="row align-items-start">
+            <div class="col-12">
+                <h1>Informations sur {{ salle_cours.nom_salle }}</h1>
+            </div>
+            <div class="col-5">
+                <img src="/static/images/{{ salle_cours.photo }}" alt="Image de la personne" class="rounded-2 img-fluid" style="width:100%">
+            </div>
+            <div class="col-7">
+                <div>
+                    <hr>
+
+                    <table class="table table-hover table-bordered table-striped-columns">
+                        <tbody>
+                        <tr>
+                            <th>ID de la salle :</th>
+                            <td>{{ salle_cours.id_salle }}</td>
+                        </tr>
+                        <tr>
+                            <th>Nom de la salle :</th>
+                            <td>{{ salle_cours.nom_salle }}</td>
+                        </tr>
+                        <tr>
+                            <th>Types de salle :</th>
+                            <td>{{ type_salle.nom_type_salle }}</td>
+                        </tr>
+                        <tr>
+                            <th>ID du Type de Salle :</th>
+                            <td><b class="cle-etrangere">{{ type_salle.type_salle_id }}</b></td>
+                        </tr>
+                        <tr>
+                            <th>Nom du batîment :</th>
+                            <td>{{ salle_cours.batiment }}</td>
+                        </tr>
+                        <tr>
+                            <th>Étage de la salle :</th>
+                            <td>{{ salle_cours.etage }}</td>
+                        </tr>
+                        <tr>
+                            <th>Taille de la surface (en m²) :</th>
+                            <td>{{ salle_cours.surface }}</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Les informations générales sur la Salle de Cours</h2>
+
+            <div class="row text-center mb-3">
+                <div class="col">
+                    <div class="card"><div class="card-body">
+                        <p class="fs-1 fw-bold mb-0">{{ salle_cours.nb_max_etudiants }}</p>
+                        <p class="mb-0">Nombre d'Étudiants Maximum</p>
+                    </div></div>
+                </div>
+                <div class="col">
+                    <div class="card"><div class="card-body">
+                        <p class="fs-1 fw-bold mb-0">{{ salle_cours.nb_machines }}</p>
+                        <p class="mb-0">Nombre de Machines</p>
+                    </div></div>
+                </div>
+                <div class="col">
+                    <div class="card"><div class="card-body">
+                        <p class="fs-1 fw-bold mb-0">{{ salle_cours.nb_prises_courant }}</p>
+                        <p class="mb-0">Nombre de Prises</p>
+                    </div></div>
+                </div>
+            </div>
+            <div class="row text-center mb-3">
+                <div class="col">
+                    <div class="card"><div class="card-body">
+                        <p class="fs-1 fw-bold mb-0">{{ stats.ratio_etudiants_surface or "--" }}</p>
+                        <p class="mb-0">Etudiant / Surface (m²)</p>
+                    </div></div>
+                </div>
+                <div class="col">
+                    <div class="card"><div class="card-body">
+                        <p class="fs-1 fw-bold mb-0">{{ stats.ratio_etudiants_machines or "--" }}</p>
+                        <p class="mb-0">Etudiant / Machines</p>
+                    </div></div>
+                </div>
+                <div class="col">
+                    <div class="card"><div class="card-body">
+                        <p class="fs-1 fw-bold mb-0">{{ stats.ratio_etudiants_prises or "--"}}</p>
+                        <p class="mb-0">Etudiant / Prises</p>
+                    </div></div>
+                </div>
+            </div>
+            <a href="/salle-cours/etat-global" class="btn btn-info">Fiche D'état Global</a>
+            <a href="/salle-cours/show" class="btn btn-success">Retour</a>
+        </div>
+    </section>
+{% endblock %}

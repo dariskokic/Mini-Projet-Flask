@@ -1,1 +1,142 @@
 {% extends 'layout.html' %}
+
+{% block title %}
+    <title>Etat participant</title>
+{% endblock %}
+
+{% block body %}
+    <section class="container-fluid hero">
+        <div class="row align-items-start">
+            <div class="col-12">
+                <h1>Informations sur {{ type_salle.nom_type_salle }}</h1>
+            </div>
+            <div>
+                <hr>
+                <table class="table table-hover table-bordered table-striped-columns">
+                    <tbody>
+                    <tr>
+                        <th>Nom du Type de Salle :</th>
+                        <td>{{ type_salle.nom_type_salle }}</td>
+                    </tr>
+                    <tr>
+                        <th>ID du Type de Salle :</th>
+                        <td>{{ type_salle.id_type_salle }}</td>
+                    </tr>
+                    <tr>
+                        <th>Type de Cours :</th>
+                        <td>{{ type_salle.type_cours }}</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Les informations générales sur le Type de Salle</h2>
+
+            <div class="row text-center mb-3">
+                <div class="col">
+                    <div class="card"><div class="card-body">
+                        <p class="fs-1 fw-bold mb-0">{{ stats.nb_salle }}</p>
+                        <p class="mb-0">Nombre de Salles Liées</p>
+                    </div></div>
+                </div>
+            </div>
+            <div class="row text-center mb-3">
+                <div class="col">
+                    <div class="card"><div class="card-body">
+                        <p class="fs-1 fw-bold mb-0">{{ stats.nb_prises_total }}</p>
+                        <p class="mb-0">Nombre de Prises Total</p>
+                    </div></div>
+                </div>
+                <div class="col">
+                    <div class="card"><div class="card-body">
+                        <p class="fs-1 fw-bold mb-0">{{ stats.nb_machines_total }}</p>
+                        <p class="mb-0">Nombre de Machines Total</p>
+                    </div></div>
+                </div>
+                <div class="col">
+                    <div class="card"><div class="card-body">
+                        <p class="fs-1 fw-bold mb-0">{{ stats.nb_etudiants_total }}</p>
+                        <p class="mb-0">Nombre d'Étudiants Total</p>
+                    </div></div>
+                </div>
+            </div>
+            <div class="row text-center mb-3">
+                <div class="col">
+                    <div class="card"><div class="card-body">
+                        <p class="fs-1 fw-bold mb-0">{{ stats.moyenne_prises }}</p>
+                        <p class="mb-0">Moyenne Prises par Salles</p>
+                    </div></div>
+                </div>
+                <div class="col">
+                    <div class="card"><div class="card-body">
+                        <p class="fs-1 fw-bold mb-0">{{ stats.moyenne_machines }}</p>
+                        <p class="mb-0">Moyenne Machines par Salle</p>
+                    </div></div>
+                </div>
+                <div class="col">
+                    <div class="card"><div class="card-body">
+                        <p class="fs-1 fw-bold mb-0">{{ stats.moyenne_etudiants }}</p>
+                        <p class="mb-0">Moyenne Etudiants par Salle</p>
+                    </div></div>
+                </div>
+            </div>
+
+            <h2 class="mt-5">Salles Liées</h2>
+            <table class="table table-hover table-bordered table-striped text-center">
+                <thead>
+                <tr>
+                    <th scope="col">Nom Salle</th>
+                    <th scope="col">Type Salle</th>
+                    <th scope="col">Cours</th>
+                    <th scope="col">Surface</th>
+                    <th scope="col">Nb Max Étudiants</th>
+                    <th scope="col">Nb Machines</th>
+                    <th scope="col">Nb Prises</th>
+                    <th scope="col">Batîment</th>
+                    <th scope="col">Étage</th>
+                    <th scope="col">Image</th>
+                    <th scope="col">Opérations</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                {% for salle in salle_cours %}
+                    <tr>
+                        <td>{{ salle.nom_salle }} <br>
+                            ID : <b>{{ salle.id_salle }}</b>
+                        </td>
+                        <td>{{ salle.nom_type_salle }} <br>
+                            ID Type : <b class="cle-etrangere">{{ salle.type_salle_id }}</b>
+                        </td>
+                        <td>{{ salle.type_cours }}</td>
+                        <td>{{ salle.surface }}</td>
+                        <td>{{ salle.nb_max_etudiants }}</td>
+                        <td>{{ salle.nb_machines }}</td>
+                        <td>{{ salle.nb_prises_courant }}</td>
+                        <td>{{ salle.batiment }}</td>
+                        <td>{{ salle.etage }}</td>
+                        <td><img src="/static/images/{{ salle.photo }}" alt="Image Manquante!" width="150" class="btn-anim rounded"></td>
+                        <td>
+                            <a href="/salle-cours/edit?id={{ salle.id_salle }}" class="btn btn-warning rounded-3 btn-anim p-3">
+                                <img src="/static/images/icones/edit_icon.svg" alt="Editer"></a>
+                            <a href="/salle-cours/delete?id={{ salle.id_salle }}" class="btn btn-danger rounded-3 btn-anim p-3">
+                                <img src="/static/images/icones/delete_icon.svg" alt="Supprimer"></a>
+                            <br>
+                            <a href="/salle-cours/etat?id={{ salle.id_salle }}" class="btn btn-info btn-anim p-3 px-5 mt-2">
+                                <img src="/static/images/icones/information_icon.svg" alt="Voir Plus" style="width:100%"></a>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+
+            <a href="/type-salle/etat-global" class="btn btn-info">Fiche D'état Global Types de Salles</a>
+            <a href="/salle-cours/show" class="btn btn-warning">En voir plus sur les Salles</a>
+            <a href="/type-salle/show" class="btn btn-success">Retour</a>
+        </div>
+    </section>
+{% endblock %}
