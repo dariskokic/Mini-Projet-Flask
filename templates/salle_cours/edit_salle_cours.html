@@ -1,7 +1,7 @@
 {% extends 'layout.html' %}
 
 {% block title %}
-    <title>Modification Participant</title>
+    <title>Modification de Salle de Cours</title>
 {% endblock %}
 
 {% block body %}
@@ -23,7 +23,7 @@
                         </div>
 
                         <div class="mb-3">
-                            <label for="surface" class="form-label">Surface de la salle en cm²</label>
+                            <label for="surface" class="form-label">Surface de la salle en m²</label>
                             <input type="number" class="form-control" id="surface" name="surface"
                                    placeholder="Ex: 100..." min="0" value="{{ salle_cours.surface }}">
                         </div>
@@ -58,13 +58,13 @@
                         <div class="mb-3">
                             <label for="batiment" class="form-label">Batiment</label>
                             <input type="text" class="form-control" id="batiment" name="batiment"
-                                   placeholder="Ex: E, D..." value="{{ salle_cours.batiment }}">
+                                   placeholder="Ex: E, D..." value="{{ salle_cours.batiment or '-'}}">
                         </div>
 
                         <div class="mb-3">
                             <label for="type_salle_id" class="form-label">Nom du Type de Salle <b>*</b></label>
                             <select class="form-select" name="type_salle_id" id="type_salle_id" required>
-                                <option value="0">Aucun</option>
+                                <option value="" selected disabled>Sélectionner un type de salle</option>
                                 {% for lt in liste_type %}
                                     <option value="{{ lt.id_type_salle }}" {% if lt.id_type_salle == salle_cours.type_salle_id %} selected {% endif %}>{{ lt.nom_type_salle }}</option>
                                 {% endfor %}

@@ -1,7 +1,7 @@
 {% extends 'layout.html' %}
 
 {% block title %}
-    <title>Modification Participant</title>
+    <title>Modification de Type de Salle</title>
 {% endblock %}
 
 {% block body %}
@@ -24,7 +24,7 @@
                         <div class="mb-3">
                             <label for="type_cours" class="form-label">Type de Cours</label>
                             <input type="text" class="form-control" id="type_cours" name="type_cours"
-                                   placeholder="Ex: CM, TP..." value="{{ type_salle.type_cours }}" min="0">
+                                   placeholder="Ex: CM, TP..." value="{{ type_salle.type_cours or '-'}}">
                         </div>
                     </div>
                 </div>
