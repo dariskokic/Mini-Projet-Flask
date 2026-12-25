@@ -180,6 +180,12 @@ section {
     rotate: -3deg;
 }
 
+.important {
+    font-weight: bold;
+    color: red;
+}
+
+
 /* --------------- Différentes Animations --------------- */
 
 .btn-anim:hover {

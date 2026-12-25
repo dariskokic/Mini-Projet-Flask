@@ -1,0 +1,46 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+    <title>Etat Global</title>
+{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <h1>État Global</h1>
+
+        <h3>Nombre de Salles : <b class="important">{{ stats.nb_salles }}</b> - Nombre total d'Étudiants : <b class="important">{{ stats.nb_etudiants_total }}</b></h3>
+        <h3>Nombre de Machines : <b class="important">{{ stats.nb_machines_total }}</b> - Nombre de Prises : <b class="important">{{ stats.nb_prises_total }}</b> - Moyenne Surface : <b class="important">{{ stats.surface_moyenne }}</b></h3>
+
+        <hr>
+        <table class="table table-hover table-bordered text-center">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Type de Salle</th>
+                <th>Nb de Liées</th>
+                <th>Nb de Salles</th>
+                <th>Nb Total Étudiants</th>
+                <th>Nb Total Machines</th>
+                <th>Nb Total Prises</th>
+                <th>Surface Moyenne</th>
+                <th>Fiche</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for type in types_salles %}
+                <tr>
+                    <td>{{ type.id_type_salle }}</td>
+                    <td>{{ type.nom_type_salle }}</td>
+                    <td>{{ type.type_cours }}</td>
+                    <td>{{ type.nb_salles }}</td>
+                    <td>{{ type.nb_etudiants_total }}</td>
+                    <td>{{ type.nb_machines_total }}</td>
+                    <td>{{ type.nb_prises_total }}</td>
+                    <td>{{ type.surface_moyenne }}</td>
+                    <td><a href="/type-salle/etat?id={{ type.id_type_salle }}">Voir la fiche</a></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
