@@ -8,10 +8,10 @@ app.secret_key = 'une cle(token) : grain de sel(any random string)'
 def get_db():
     if 'db' not in g:
         g.db = pymysql.connect(
-            host="localhost",
-            user="moon",
-            password="miaou",
-            database="BDD_MP_Flask",
+            host="serveurmysql.iut-bm.univ-fcomte.fr",
+            user="dkokic",
+            password="secret",
+            database="BDD_dkokic",
             charset='utf8mb4',
             cursorclass=pymysql.cursors.DictCursor
         )
